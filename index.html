@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>𝕱𝖎𝖗𝖆𝖘𝖊𝖙 - الجماعة</title>
+<title>𝕱𝖎𝖗𝖆𝖘𝖊𝖙 - الله يربحيون</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -721,38 +721,6 @@
     text-transform: uppercase;
   }
 
-  /* AUDIO */
-  .audio-control {
-    position: fixed;
-    bottom: 25px;
-    left: 25px;
-    z-index: 2000;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: rgba(0,0,0,0.9);
-    border: 1px solid var(--red-bright);
-    color: var(--red-bright);
-    font-size: 1.2rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 20px var(--red-glow), 0 0 40px rgba(255,0,0,0.2);
-    transition: all 0.3s;
-    animation: audioPulse 2s ease-in-out infinite;
-  }
-
-  @keyframes audioPulse {
-    0%, 100% { box-shadow: 0 0 20px var(--red-glow), 0 0 40px rgba(255,0,0,0.2); }
-    50% { box-shadow: 0 0 35px var(--red-glow), 0 0 70px rgba(255,0,0,0.35); }
-  }
-
-  .audio-control:hover {
-    background: rgba(180,0,0,0.3);
-    transform: scale(1.1);
-  }
-
   /* STAT BAR */
   .stats-bar {
     display: flex;
@@ -962,7 +930,6 @@
 <audio id="bgAudio" loop preload="auto">
   <source src="MAINFIRASTE.mp3" type="audio/mpeg">
 </audio>
-<button class="audio-control" id="audioBtn" onclick="toggleAudio()" title="تشغيل / إيقاف الصوت">🔊</button>
 
 <!-- HERO -->
 <section class="hero" id="hero">
@@ -1207,6 +1174,7 @@
 <footer>
   <div class="footer-logo">𝕱𝖎𝖗𝖆𝖘𝖊𝖙</div>
   <div class="footer-line"></div>
+  <p class="footer-text">MADE BY FRIOCV</p>
 </footer>
 
 <script>
@@ -1221,39 +1189,23 @@ window.addEventListener('load', () => {
   }, 1600);
 });
 
-// AUDIO
+// AUDIO - autoplay loop forever
 const audio = document.getElementById('bgAudio');
-const audioBtn = document.getElementById('audioBtn');
-let audioPlaying = false;
+audio.loop = true;
+audio.volume = 1;
 
 function tryPlayAudio() {
-  audio.loop = true;
-  audio.play().then(() => {
-    audioPlaying = true;
-    audioBtn.textContent = '🔊';
-  }).catch(() => {
-    audioPlaying = false;
-    audioBtn.textContent = '🔇';
+  audio.play().catch(() => {
+    // If blocked, play on first user interaction
+    document.addEventListener('click', () => audio.play(), { once: true });
+    document.addEventListener('touchstart', () => audio.play(), { once: true });
   });
 }
 
-// Ensure loop by re-triggering on end (redundant safety)
 audio.addEventListener('ended', () => {
   audio.currentTime = 0;
   audio.play();
 });
-
-function toggleAudio() {
-  if (audioPlaying) {
-    audio.pause();
-    audioPlaying = false;
-    audioBtn.textContent = '🔇';
-  } else {
-    audio.play();
-    audioPlaying = true;
-    audioBtn.textContent = '🔊';
-  }
-}
 
 // NAV
 function toggleNav() {
